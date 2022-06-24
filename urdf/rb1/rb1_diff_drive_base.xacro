@@ -38,7 +38,7 @@
    <link name="wheel_left_link">
       <visual>
          <geometry>
-            <mesh filename="package://rb1_diff_drive_plugin/meshes/rb1/wheel.dae" />
+            <mesh filename="package://kalman_filters_project_sim/meshes/rb1/wheel.dae" />
          </geometry>
          <origin rpy="0 0 0" xyz="0 0 0" />
       </visual>
@@ -63,7 +63,7 @@
    <link name="wheel_right_link">
       <visual>
          <geometry>
-            <mesh filename="package://rb1_diff_drive_plugin/meshes/rb1/wheel.dae" />
+            <mesh filename="package://kalman_filters_project_sim/meshes/rb1/wheel.dae" />
          </geometry>
          <origin rpy="0 0 0" xyz="0 0 0" />
       </visual>
@@ -151,7 +151,7 @@
       <visual>
          <origin rpy="0 0 0" xyz="0 0 0" />
          <geometry>
-            <mesh filename="package://rb1_diff_drive_plugin/meshes/rb1/hokuyo.dae" />
+            <mesh filename="package://kalman_filters_project_sim/meshes/rb1/hokuyo.dae" />
          </geometry>
       </visual>
    </link>

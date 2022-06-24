@@ -3,7 +3,7 @@
 
 <launch>
     
-    <param name="robot_description" command="$(find xacro)/xacro '$(find rb1_diff_drive_plugin)/urdf/rb1/rb1_diff_drive_base.xacro'" />
+    <param name="robot_description" command="$(find xacro)/xacro '$(find kalman_filters_project_sim)/urdf/rb1/rb1_diff_drive_base.xacro'" />
 
     <arg name="x" default="-0.4"/>
     <arg name="y" default="-1.4"/>

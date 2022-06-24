@@ -17,7 +17,7 @@
         <arg name="verbose" value="true" />
     </include>
 
-    <include file="$(find rb1_diff_drive_plugin)/launch/spawn_robot.launch">
+    <include file="$(find kalman_filters_project_sim)/launch/spawn_robot.launch">
 
     </include>
 </launch>
