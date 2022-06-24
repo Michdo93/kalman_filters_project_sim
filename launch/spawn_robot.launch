@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+    
+    <param name="robot_description" command="$(find xacro)/xacro '$(find rb1_diff_drive_kinematics)/urdf/rb1/rb1_diff_drive_base.xacro'" />
+
+    <arg name="x" default="-0.4"/>
+    <arg name="y" default="-1.4"/>
+    <arg name="z" default="0.0"/>
+
+    <node name="mybot_spawn" pkg="gazebo_ros" type="spawn_model" output="screen"
+          args="-urdf -param robot_description -model diff_drive_robot -x $(arg x) -y $(arg y) -z $(arg z)" />
+
+
+</launch>
