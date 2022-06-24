@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<launch>
+
+	<!-- arg to config the launch file-->
+	<arg name="launch_rviz" default="false"/>
+	<arg name="rviz_config" default="$(find rb1_base_gazebo)/rviz/rb1_base.rviz"/>
+	<arg name="gazebo_world" default="$(find rb1_base_gazebo)/worlds/ros2_online_workshop.world"/>
+
+	<arg name="debug" default="false"/>
+
+    <!-- gazebo simulation and rviz visualization-->
+	<include file="$(find rb1_base_gazebo)/launch/gazebo_rviz.launch">
+		<arg name="launch_rviz" value="$(arg launch_rviz)"/>
+		<arg name="world_name" value="$(arg gazebo_world)"/>
+		<arg name="debug" value="$(arg debug)"/>
+		<arg name="rviz_config" value="$(arg rviz_config)"/>
+	</include>
+      
+    <param name="robot_description" command="$(find xacro)/xacro '$(find kalman_filters_project_sim)/urdf/rb1/rb1_diff_drive_base.xacro'" />
+
+    <arg name="x" default="-0.4"/>
+    <arg name="y" default="-1.4"/>
+    <arg name="z" default="0.0"/>
+
+    <node name="mybot_spawn" pkg="gazebo_ros" type="spawn_model" output="screen"
+          args="-urdf -param robot_description -model diff_drive_robot -x $(arg x) -y $(arg y) -z $(arg z)" />
+
+    <!-- Robot state publisher -->
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" respawn="false" output="screen">
+		<remap from="/joint_states" to="joint_states" />
+	</node>
+
+</launch>
