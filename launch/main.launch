@@ -1,3 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Launches Gazebo simulation and spawns the robot -->
+
 <launch>
     <arg name="paused" default="false"/>
     <arg name="use_sim_time" default="true"/>
@@ -14,7 +17,7 @@
         <arg name="verbose" value="true" />
     </include>
 
-    <include file="$(find rb1_diff_drive_kinematics)/launch/spawn_robot.launch">
+    <include file="$(find rb1_diff_drive_plugin)/launch/spawn_robot.launch">
 
     </include>
 </launch>
